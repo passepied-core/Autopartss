@@ -54,7 +54,7 @@ jobs:
         run: docker build -t autoparts:latest .
 
       - name: Ejecutar pruebas unitarias en el contenedor
-        run: docker run --rm --env-file .env autoparts:latest python manage.py test tienda
+        run: docker run --rm --env-file .env autoparts:latest sh -c "coverage run --source=tienda manage.py test tienda && coverage report && python manage.py behave"
 
       - name: Analizar imagen con Docker Scout
         uses: docker/scout-action@v1
@@ -69,8 +69,9 @@ jobs:
       - name: Pruebas de aceptación (la aplicación responde por HTTP)
         run: |
           docker run -d --name autoparts-accept --env-file .env -p 8000:8000 autoparts:latest
+          docker exec autoparts-accept python manage.py migrate --noinput
           for i in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://localhost:8000/; then
+            if curl -fsS -o /dev/null http://localhost:8000/api/productos/; then
               echo "Aceptación OK"
               docker rm -f autoparts-accept
               exit 0
@@ -168,11 +169,12 @@ jobs:
         run: |
           docker pull "$IMAGE:${GITHUB_SHA::7}"
           docker run -d --name autoparts-prod --env-file .env -p 8000:8000 "$IMAGE:${GITHUB_SHA::7}"
+          docker exec autoparts-prod python manage.py migrate --noinput
 
       - name: Verificar salud del despliegue
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://localhost:8000/; then
+            if curl -fsS -o /dev/null http://localhost:8000/api/productos/; then
               echo "Despliegue verificado: $IMAGE:${GITHUB_SHA::7}"
               exit 0
             fi
