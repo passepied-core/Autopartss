@@ -1,5 +1,6 @@
-Feature: Acceso de usuarios
-  Scenario: El visitante puede abrir la pagina de inicio de sesion
-    Given soy un visitante
-    When abro la pagina de inicio de sesion
+Feature: Consulta de precios
+  Scenario: El visitante ve el precio de un producto
+    Given existe un producto llamado "Pastillas" con stock 10
+    When consulto la lista de productos
     Then la respuesta es exitosa
+    And la respuesta incluye "15000"
