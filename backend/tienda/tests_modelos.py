@@ -6,7 +6,6 @@ from tienda.models import Categoria, Marca, Producto
 
 
 class ProductoModelTest(TestCase):
-    """TDD: pruebas unitarias deterministas de los modelos del catalogo."""
 
     def setUp(self):
         self.categoria = Categoria.objects.create(nombre='Frenos')
