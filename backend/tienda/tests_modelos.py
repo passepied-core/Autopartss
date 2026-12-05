@@ -50,3 +50,8 @@ class ProductoModelTest(TestCase):
         self.crear_producto()
         self.categoria.delete()
         self.assertEqual(Producto.objects.count(), 0)
+
+    def test_producto_sin_stock_conserva_cero(self):
+        producto = self.crear_producto(stock=0)
+        producto.refresh_from_db()
+        self.assertEqual(producto.stock, 0)
