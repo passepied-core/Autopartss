@@ -8,6 +8,14 @@ from django.conf import settings
 from datetime import datetime
 from decimal import Decimal
 
+TRIBUTI_CONFIG = {
+    'api_key': getattr(settings, 'TRIBUTI_API_KEY', ''),
+    'api_url': getattr(settings, 'TRIBUTI_API_URL', ''),
+    'api_url_test': getattr(settings, 'TRIBUTI_API_URL_TEST', ''),
+    'test_mode': getattr(settings, 'TRIBUTI_TEST_MODE', True),
+    'rut_empresa': getattr(settings, 'TRIBUTI_RUT_EMPRESA', ''),
+}
+
 logger = logging.getLogger(__name__)
 
 # Configuración de LibreDTE (Chile - SII)
