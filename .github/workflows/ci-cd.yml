@@ -69,6 +69,7 @@ jobs:
       - name: Pruebas de aceptación (la aplicación responde por HTTP)
         run: |
           docker run -d --name autoparts-accept --env-file .env -p 8000:8000 autoparts:latest
+          docker exec autoparts-accept python manage.py migrate --noinput
           for i in $(seq 1 30); do
             if curl -fsS -o /dev/null http://localhost:8000/api/productos/; then
               echo "Aceptación OK"
@@ -168,6 +169,7 @@ jobs:
         run: |
           docker pull "$IMAGE:${GITHUB_SHA::7}"
           docker run -d --name autoparts-prod --env-file .env -p 8000:8000 "$IMAGE:${GITHUB_SHA::7}"
+          docker exec autoparts-prod python manage.py migrate --noinput
 
       - name: Verificar salud del despliegue
         run: |
