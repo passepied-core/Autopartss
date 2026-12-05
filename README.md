@@ -20,3 +20,7 @@ Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Licencia
 
 MIT, ver [LICENSE](LICENSE).
+
+## Migraciones
+
+Tras iniciar el contenedor, ejecutar python manage.py migrate para crear las tablas de la base de datos.
