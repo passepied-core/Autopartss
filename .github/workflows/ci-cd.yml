@@ -70,7 +70,7 @@ jobs:
         run: |
           docker run -d --name autoparts-accept --env-file .env -p 8000:8000 autoparts:latest
           for i in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://localhost:8000/; then
+            if curl -fsS -o /dev/null http://localhost:8000/api/productos/; then
               echo "Aceptación OK"
               docker rm -f autoparts-accept
               exit 0
@@ -172,7 +172,7 @@ jobs:
       - name: Verificar salud del despliegue
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS -o /dev/null http://localhost:8000/; then
+            if curl -fsS -o /dev/null http://localhost:8000/api/productos/; then
               echo "Despliegue verificado: $IMAGE:${GITHUB_SHA::7}"
               exit 0
             fi
