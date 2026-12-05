@@ -54,7 +54,7 @@ jobs:
         run: docker build -t autoparts:latest .
 
       - name: Ejecutar pruebas unitarias en el contenedor
-        run: docker run --rm --env-file .env autoparts:latest python manage.py test tienda
+        run: docker run --rm --env-file .env autoparts:latest sh -c "coverage run --source=tienda manage.py test tienda && coverage report && python manage.py behave"
 
       - name: Analizar imagen con Docker Scout
         uses: docker/scout-action@v1
